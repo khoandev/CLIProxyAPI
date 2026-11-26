@@ -135,7 +135,7 @@ func TestInFlightAdmissionSkipsManagementPaths(t *testing.T) {
 }
 
 func TestInFlightAdmissionAutoWithoutMemoryLimit(t *testing.T) {
-	server := newTestServerWithConfig(t, parseTestServerConfigYAML(t, "\n"))
+	server := newTestServerWithConfig(t, parseTestServerConfigYAML(t, "{}\n"))
 	if got := server.maxInFlightRequests(); got != 0 {
 		t.Fatalf("maxInFlightRequests() = %d, want 0 when no memory limit is visible", got)
 	}
